@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Car</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #000;
+    color: white;
+}
+
+/* Container */
+.container {
+    position: relative;
+    height: 100vh;
+    background: url('car-bg.png') no-repeat center center/cover;
+    overflow: hidden;
+    animation: zoomBg 8s ease-in-out infinite alternate;
+}
+
+/* Background zoom effect */
+@keyframes zoomBg {
+    from { background-size: 100%; }
+    to { background-size: 110%; }
+}
+
+/* Navbar */
+.navbar {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    display: flex;
+    gap: 15px;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards;
+}
+
+.nav-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Hover animation */
+.nav-btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px) scale(1.05);
+}
+
+.nav-btn.active {
+    background: white;
+    color: black;
+    border: none;
+}
+
+/* Logo */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards 0.3s;
+}
+
+/* Content */
+.content {
+    position: absolute;
+    top: 150px;
+    left: 80px;
+    max-width: 400px;
+    opacity: 0;
+    animation: slideInLeft 1.2s ease forwards 0.6s;
+}
+
+.content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 300;
+}
+
+/* Shapes */
+.shape {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.08);
+    transform: rotate(-15deg);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+}
+
+.shape.one {
+    width: 220px;
+    height: 120px;
+    top: 140px;
+    left: 60px;
+    animation: fadeIn 1.5s ease forwards 0.8s;
+}
+
+.shape.two {
+    width: 260px;
+    height: 140px;
+    top: 220px;
+    left: 120px;
+    animation: fadeIn 1.5s ease forwards 1s;
+}
+
+/* Animations */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Logo -->
+    <div class="logo">★ Vcar</div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <button class="nav-btn active">Home</button>
+        <button class="nav-btn">Search</button>
+        <button class="nav-btn">My Profile</button>
+        <button class="nav-btn">Test ride</button>
+        <button class="nav-btn">More</button>
+    </div>
+
+    <!-- Shapes -->
+    <div class="shape one"></div>
+    <div class="shape two"></div>
+
+    <!-- Text -->
+    <div class="content">
+        <h1>
+            Introducing<br>
+            Sports<br>
+            Car
+        </h1>
+    </div>
+
+</div>
+
+</body>
+</html>
